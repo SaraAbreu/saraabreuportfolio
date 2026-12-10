@@ -1,57 +1,29 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import projectsData from '../data/featuredProjects';
 
-const projectsData = [
-  {
-    id: 'qubia',
-    title: 'Qubia',
-    type: 'Producto · Plataforma SaaS',
-    role: 'Producto + full stack',
-    status: 'Live',
-    pitch: 'Plataforma con 6 productos de IA para negocios: contenido para redes, CRM y atención de reservas, propiedades y huéspedes 24/7.',
-    techs: ['Next.js', 'LLMs', 'n8n', 'SaaS'],
-    live: 'https://qubia.es',
-    image: '/images/projects/qubia.png',
-  },
-  {
-    id: 'qubia-craft',
-    title: 'Qubia Craft',
-    type: 'Producto · Contenido con IA',
-    role: 'Producto + full stack',
-    status: 'Live',
-    pitch: 'Sube una foto y la IA escribe el texto con la voz de tu marca, la encuadra para Instagram y la publica o programa.',
-    techs: ['Next.js', 'Grok', 'n8n', 'Meta Graph API'],
-    live: 'https://q-craft.qubia.es',
-    image: '/images/projects/qubia-craft.png',
-  },
-  {
-    id: 'agora',
-    title: 'Ágora Mujeres',
-    type: 'Plataforma · App móvil',
-    role: 'Diseño + full stack',
-    status: 'En obras',
-    pitch: 'App de bienestar emocional para mujeres con chat IA empático, diario y soporte en crisis. iOS, Android y Web.',
-    techs: ['React Native', 'Expo', 'FastAPI', 'OpenAI', 'MongoDB', 'Stripe'],
-    image: '/images/projects/agora.png',
-  },
-  {
-    id: 'bedj',
-    title: 'BE DJ School',
-    type: 'Web · Academia',
-    role: 'UX/UI + frontend',
-    status: 'Live',
-    pitch: 'Web para academia de producción musical y DJing, con asistente IA para orientar a futuros alumnos.',
-    techs: ['Next.js', 'Node.js', 'AI Integration'],
-    live: 'https://proyecto-p-gina-web-be-dj-school.vercel.app/',
-    code: 'https://github.com/SaraAbreu/Proyecto-p-gina-web-BE-DJ-SCHOOL',
-    image: '/images/projects/bedj.png',
-  },
+const PROCESS_BLOCKS = [
+  { key: 'mine', label: 'Mi parte' },
+  { key: 'impact', label: 'Qué cambió' },
+  { key: 'decision', label: 'La decisión difícil' },
 ];
+
+const hasProcess = (project) =>
+  PROCESS_BLOCKS.some(({ key }) => project.process?.[key]?.trim());
 
 export default function ProjectsSection() {
   const trackRef = useRef(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
+  const [openId, setOpenId] = useState(null);
+  const panelRef = useRef(null);
+  const openProject = projectsData.find((p) => p.id === openId);
+
+  const toggleProcess = (id) => setOpenId((current) => (current === id ? null : id));
+
+  useEffect(() => {
+    if (openId) panelRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+  }, [openId]);
 
   const update = useCallback(() => {
     const el = trackRef.current;
@@ -154,6 +126,17 @@ export default function ProjectsSection() {
               <div className="mt-auto flex items-center justify-between pt-4 border-t border-[#DDD8CE] text-xs">
                 <span className="text-[#8A867D]">{project.role}</span>
                 <div className="flex items-center gap-4">
+                  {hasProcess(project) && (
+                    <button
+                      type="button"
+                      onClick={() => toggleProcess(project.id)}
+                      aria-expanded={openId === project.id}
+                      aria-controls="project-process"
+                      className={`relative z-10 transition-colors ${openId === project.id ? 'text-[#C4602A]' : 'text-[#6B6860] hover:text-[#C4602A]'}`}
+                    >
+                      {openId === project.id ? 'Cerrar −' : 'Cómo lo pensé +'}
+                    </button>
+                  )}
                   {project.code && (
                     <a href={project.code} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[#6B6860] hover:text-[#C4602A] transition-colors">
                       Código
@@ -176,6 +159,51 @@ export default function ProjectsSection() {
           </motion.article>
         ))}
       </div>
+
+      {/* Cómo lo pensé — panel del proyecto seleccionado */}
+      <AnimatePresence mode="wait">
+        {openProject && (
+          <motion.div
+            key={openProject.id}
+            ref={panelRef}
+            id="project-process"
+            role="region"
+            aria-label={`Cómo lo pensé: ${openProject.title}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 border border-[#DDD8CE] bg-[#FAF8F4] p-6 sm:p-8"
+          >
+            <div className="flex items-start justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-medium text-[#C4602A] uppercase tracking-widest mb-2">Cómo lo pensé</p>
+                <h3 className="font-serif text-3xl font-light tracking-tight text-[#1A1A18]">{openProject.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenId(null)}
+                aria-label="Cerrar"
+                className="text-xs font-medium uppercase tracking-widest text-[#6B6860] hover:text-[#C4602A] transition-colors"
+              >
+                Cerrar ×
+              </button>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+              {PROCESS_BLOCKS.filter(({ key }) => openProject.process?.[key]?.trim()).map(({ key, label }, i) => (
+                <div key={key} className="border-t border-[#DDD8CE] pt-4">
+                  <p className="flex items-baseline gap-2 text-[11px] font-medium uppercase tracking-wider text-[#6B6860] mb-3">
+                    <span className="font-serif text-sm text-[#C4602A] normal-case tracking-normal">0{i + 1}</span>
+                    {label}
+                  </p>
+                  <p className="text-sm text-[#4A4843] leading-relaxed">{openProject.process[key]}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

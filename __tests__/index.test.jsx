@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitForElementToBeRemoved } from '@testing-library/react';
 
 jest.mock('next/router', () => ({
   useRouter: () => ({ asPath: '/galeria', pathname: '/galeria', push: jest.fn() })
@@ -33,6 +33,25 @@ describe('Home', () => {
       'href',
       '/galeria'
     );
+  });
+});
+
+describe('Proyectos · Cómo lo pensé', () => {
+  test('abre y cierra los tres bloques del proyecto', async () => {
+    render(<Home />);
+    const toggles = await screen.findAllByRole('button', { name: /Cómo lo pensé/i });
+    expect(toggles).toHaveLength(4);
+    expect(screen.queryByRole('region', { name: /Cómo lo pensé/i })).not.toBeInTheDocument();
+
+    fireEvent.click(toggles[1]);
+    const panel = screen.getByRole('region', { name: /Cómo lo pensé: Qubia Craft/i });
+    expect(panel).toHaveTextContent('Mi parte');
+    expect(panel).toHaveTextContent('Qué cambió');
+    expect(panel).toHaveTextContent('La decisión difícil');
+    expect(panel).toHaveTextContent(/menos de 2 minutos/);
+
+    fireEvent.click(screen.getByRole('button', { name: /^Cerrar −$/ }));
+    await waitForElementToBeRemoved(() => screen.queryByRole('region', { name: /Cómo lo pensé/i }));
   });
 });
 
