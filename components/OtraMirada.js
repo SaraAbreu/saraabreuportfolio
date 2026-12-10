@@ -15,7 +15,7 @@ const buscar = (titulo) => {
 };
 
 // Cambia los títulos para colgar otras obras (deben existir en data/galeria.js)
-const obras = ['Desde arriba', 'Mirador', 'Viento'].map(buscar).filter(Boolean);
+const obras = ['Quieto entre la prisa', 'Mirador', 'Viento'].map(buscar).filter(Boolean);
 
 const totalObras = SALAS.reduce((n, s) => n + s.fotos.length, 0);
 
@@ -55,10 +55,16 @@ export default function OtraMirada() {
                 </span>
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
-              <span className="text-[11px] uppercase tracking-[0.2em] text-white/30">
-                {SALAS.length} salas · {totalObras} obras
-              </span>
+              <Link
+                href="/galeria/sesiones"
+                className="text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-[#C9A96E] transition-colors"
+              >
+                Retrato por encargo
+              </Link>
             </div>
+            <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-white/30">
+              {SALAS.length} salas · {totalObras} obras
+            </p>
           </div>
         </motion.div>
 

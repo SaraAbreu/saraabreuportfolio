@@ -315,4 +315,32 @@ export const ESCULTURAS = {
   }
 };
 
+// Sesiones de fotos (página /galeria/sesiones).
+// Los campos vacíos ('' o []) no se muestran en la web.
+export const SESIONES = {
+  modalidad: 'En exterior',
+  intro:
+    'Sesiones de retrato a tu medida: en la calle, en el bosque o donde tu historia pida. Tú pones la mirada; yo, la luz.',
+  zona: '', // p. ej. 'Tenerife'
+  // Estilos de sesión: cada uno enseña una foto de su serie (por título, debe existir arriba).
+  tipos: [
+    { id: 'urbana', titulo: 'Urbana', foto: 'Quieto entre la prisa', texto: '' },
+    { id: 'bosque', titulo: 'Bosque', foto: 'Raíz', texto: '' },
+    { id: 'artistico', titulo: 'Artística', foto: 'Viento', texto: '' },
+    { id: 'deportes', titulo: 'Deporte', foto: 'Guardia', texto: '' }
+  ],
+  packs: [
+    { fotos: 5, precio: '120 €' },
+    { fotos: 10, precio: '210 €' },
+    { fotos: 20, precio: '380 €' }
+  ],
+  aMedida: true, // muestra la opción «A medida · Pídeme presupuesto»
+  // Qué incluye cada pack (duración, plazo de entrega, desplazamiento…). Una línea por punto.
+  incluye: [],
+  // Cómo funciona: pasos desde el primer contacto hasta la entrega.
+  // Ejemplo: { titulo: 'Hablamos', texto: '...' }
+  pasos: [],
+  email: 'sarahernandez.online@gmail.com'
+};
+
 export const getSala = (slug) => SALAS.find((s) => s.slug === slug);

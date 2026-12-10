@@ -47,14 +47,14 @@ export default function Taquilla({ instagram }) {
 
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/contacto"
+              href="/galeria/sesiones"
               className="group inline-flex items-center gap-3 px-7 py-3.5 text-[11px] uppercase tracking-[0.25em] text-[#F3EBDD] transition-all duration-500 hover:gap-5"
               style={{
                 background: 'linear-gradient(180deg, #2a2420, #14110f)',
                 boxShadow: '0 12px 24px -12px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(201,169,110,0.6)'
               }}
             >
-              Reservar una sesión
+              Sesiones y precios
               <span aria-hidden className="text-[#C9A96E]">→</span>
             </Link>
             <a

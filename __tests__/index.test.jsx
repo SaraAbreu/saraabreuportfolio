@@ -7,6 +7,7 @@ jest.mock('next/router', () => ({
 
 import Home from '../pages/index';
 import GaleriaHall from '../pages/galeria/index';
+import Sesiones from '../pages/galeria/sesiones';
 import { SALAS } from '../data/galeria';
 
 describe('Home', () => {
@@ -72,5 +73,24 @@ describe('Galería', () => {
     SALAS.flatMap((s) => s.fotos).forEach((f) => {
       expect(f.alt.length).toBeGreaterThan(10);
     });
+  });
+});
+
+describe('Sesiones', () => {
+  test('muestra los packs con precio y enlaces de reserva por email', () => {
+    render(<Sesiones />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Retrato por encargo/i);
+    ['120 €', '210 €', '380 €'].forEach((precio) => expect(screen.getByText(precio)).toBeInTheDocument());
+    expect(screen.getByRole('link', { name: /Reservar el pack de 10 fotos/i })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^mailto:.*subject=Reserva%20%C2%B7%20Pack%20de%2010%20fotos$/)
+    );
+    expect(screen.getByRole('link', { name: /Estilo Urbana/ })).toHaveAttribute('href', '/galeria/retratos');
+  });
+
+  test('la galería enlaza a Sesiones desde el menú', async () => {
+    render(<GaleriaHall />);
+    const enlaces = await screen.findAllByRole('link', { name: /^Sesiones$/ });
+    expect(enlaces[0]).toHaveAttribute('href', '/galeria/sesiones');
   });
 });

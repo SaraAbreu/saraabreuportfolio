@@ -39,10 +39,10 @@ export default function LaArtista() {
 
           <div className="mt-10 flex flex-wrap gap-4 text-xs">
             <Link
-              href="/contacto"
+              href="/galeria/sesiones"
               className="px-5 py-3 border border-[#C9A96E] text-[#C9A96E] hover:bg-[#C9A96E] hover:text-black transition-colors"
             >
-              Reservar una sesión
+              Sesiones y precios
             </Link>
             <a
               href={ARTISTA.instagram}

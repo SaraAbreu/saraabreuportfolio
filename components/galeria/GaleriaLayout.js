@@ -19,6 +19,7 @@ export default function GaleriaLayout({ title, description, children }) {
     ...SALAS.map((s) => ({ href: `/galeria/${s.slug}`, label: `Sala ${s.numero}` })),
     { href: '/galeria/la-artista', label: 'La artista' }
   ];
+  const sesiones = { href: '/galeria/sesiones', label: 'Sesiones' };
 
   return (
     <div className="min-h-screen bg-[#0B0B0A] text-[#EDEAE3] selection:bg-[#C9A96E]/30">
@@ -65,6 +66,14 @@ export default function GaleriaLayout({ title, description, children }) {
               </Link>
             ))}
             <Link
+              href={sesiones.href}
+              className={`transition-colors hover:text-white ${
+                asPath === sesiones.href ? 'text-[#C9A96E]' : 'text-[#C9A96E]/80'
+              }`}
+            >
+              {sesiones.label}
+            </Link>
+            <Link
               href="/"
               className="text-white/55 hover:text-white transition-colors normal-case tracking-normal text-xs"
             >
@@ -90,8 +99,8 @@ export default function GaleriaLayout({ title, description, children }) {
             >
               Instagram
             </a>
-            <Link href="/contacto" className="hover:text-white transition-colors">
-              Contacto
+            <Link href="/galeria/sesiones" className="hover:text-white transition-colors">
+              Sesiones
             </Link>
             <Link href="/" className="hover:text-white transition-colors">
               Desarrollo web y automatización →
