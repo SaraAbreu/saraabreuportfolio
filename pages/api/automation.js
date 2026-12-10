@@ -13,6 +13,6 @@ export default function handler(req, res) {
     setTimeout(() => res.status(200).json({ logs }), 700);
   } catch (err) {
     console.error('API /api/automation error', err);
-    res.status(500).json({ error: err.message || String(err) });
+    res.status(500).json({ error: 'automation_failed' });
   }
 }

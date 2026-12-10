@@ -1,4 +1,5 @@
 import checkRateLimit from '../../utils/rateLimiter';
+import { sendError } from '../../utils/security';
 
 export default async function handler(req, res) {
   try {
@@ -18,6 +19,8 @@ export default async function handler(req, res) {
     const aspect = ['4:3', '16:9', '1:1'].includes(body.aspect) ? body.aspect : '4:3';
 
     const OPENAI_KEY = process.env.OPENAI_API_KEY;
+    // Con la API de pago, menos imágenes por petición para acotar el gasto.
+    const paidCount = Math.min(count, 2);
     if (OPENAI_KEY) {
       try {
         const resp = await fetch('https://api.openai.com/v1/images/generations', {
@@ -25,7 +28,7 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${OPENAI_KEY}` },
           body: JSON.stringify({
             prompt: `${prompt} — style: ${style}`,
-            n: count,
+            n: paidCount,
             size: '1024x1024'
           })
         });
@@ -140,8 +143,7 @@ export default async function handler(req, res) {
     const images = Array.from({ length: count }).map((_, i) => makeImagePair(i));
     return res.status(200).json({ images });
   } catch (err) {
-    console.error('API /api/generate error', err);
-    res.status(500).json({ error: err.message || String(err) });
+    return sendError(res, 500, 'generate_failed', err);
   }
 }
 

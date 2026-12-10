@@ -1,3 +1,4 @@
+import { safeHref } from '../../utils/safeHref';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import projects from '../../data/projects';
@@ -159,7 +160,10 @@ function renderMarkdown(md = '') {
   // blockquotes
   out = out.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
   // links [text](url)
-  out = out.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  out = out.replace(
+    /\[(.*?)\]\((.*?)\)/g,
+    (m, text, url) => `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+  );
   // lists
   out = out.replace(/^\s*- (.*)$/gim, '<li>$1</li>');
   out = out.replace(/(<li>.*<\/li>)/gims, '<ul>$1</ul>');
