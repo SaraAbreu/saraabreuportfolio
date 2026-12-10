@@ -81,9 +81,13 @@ describe('Sesiones', () => {
     render(<Sesiones />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Retrato por encargo/i);
     ['120 €', '210 €', '380 €'].forEach((precio) => expect(screen.getByText(precio)).toBeInTheDocument());
-    expect(screen.getByRole('link', { name: /Reservar el pack de 10 fotos/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Reservar el pack de 10 fotos por email/i })).toHaveAttribute(
       'href',
       expect.stringMatching(/^mailto:.*subject=Reserva%20%C2%B7%20Pack%20de%2010%20fotos$/)
+    );
+    expect(screen.getByRole('link', { name: /Reservar el pack de 10 fotos por WhatsApp/i })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^https:\/\/wa\.me\/\d+\?text=Hola%20Sara/)
     );
     expect(screen.getByRole('link', { name: /Estilo Urbana/ })).toHaveAttribute('href', '/galeria/retratos');
   });

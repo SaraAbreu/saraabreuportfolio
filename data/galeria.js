@@ -340,7 +340,9 @@ export const SESIONES = {
   // Cómo funciona: pasos desde el primer contacto hasta la entrega.
   // Ejemplo: { titulo: 'Hablamos', texto: '...' }
   pasos: [],
-  email: 'sarahernandez.online@gmail.com'
+  email: 'sarahernandez.online@gmail.com',
+  // WhatsApp: número con prefijo de país, solo dígitos. Déjalo vacío ('') para ocultar los botones.
+  whatsapp: '34664771752'
 };
 
 export const getSala = (slug) => SALAS.find((s) => s.slug === slug);

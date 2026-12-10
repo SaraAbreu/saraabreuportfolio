@@ -15,6 +15,9 @@ const buscarFoto = (titulo) => {
 const mailto = (asunto) =>
   `mailto:${SESIONES.email}?subject=${encodeURIComponent(asunto)}`;
 
+const whatsapp = (texto) =>
+  SESIONES.whatsapp ? `https://wa.me/${SESIONES.whatsapp}?text=${encodeURIComponent(texto)}` : null;
+
 const aparecer = {
   initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
@@ -106,25 +109,47 @@ export default function Sesiones() {
                 <p className="font-serif text-6xl font-light text-[#EDEAE3] leading-none">{p.fotos}</p>
                 <p className="mt-2 text-[11px] uppercase tracking-[0.25em] text-white/45">fotos editadas</p>
                 <p className="mt-8 font-serif text-3xl" style={{ color: GOLD }}>{p.precio}</p>
-                <a
-                  href={mailto(`Reserva · Pack de ${p.fotos} fotos`)}
-                  className="mt-8 pt-5 border-t border-white/10 text-[11px] uppercase tracking-[0.25em] text-white/60 hover:text-[#C9A96E] transition-colors"
-                  aria-label={`Reservar el pack de ${p.fotos} fotos`}
-                >
-                  Reservar →
-                </a>
+                <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.25em]">
+                  <a
+                    href={mailto(`Reserva · Pack de ${p.fotos} fotos`)}
+                    className="text-white/60 hover:text-[#C9A96E] transition-colors"
+                    aria-label={`Reservar el pack de ${p.fotos} fotos por email`}
+                  >
+                    Email →
+                  </a>
+                  {whatsapp('') && (
+                    <a
+                      href={whatsapp(`Hola Sara, me interesa el pack de ${p.fotos} fotos.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/60 hover:text-[#C9A96E] transition-colors"
+                      aria-label={`Reservar el pack de ${p.fotos} fotos por WhatsApp`}
+                    >
+                      WhatsApp →
+                    </a>
+                  )}
+                </div>
               </li>
             ))}
             {SESIONES.aMedida && (
               <li className="bg-[#0B0B0A] p-7 sm:p-8 flex flex-col">
                 <p className="font-serif italic text-4xl font-light text-[#EDEAE3] leading-none">A medida</p>
                 <p className="mt-8 text-sm text-white/55">Pídeme presupuesto</p>
-                <a
-                  href={mailto('Sesión a medida')}
-                  className="mt-auto pt-5 border-t border-white/10 text-[11px] uppercase tracking-[0.25em] text-white/60 hover:text-[#C9A96E] transition-colors"
-                >
-                  Escribirme →
-                </a>
+                <div className="mt-auto pt-5 border-t border-white/10 flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.25em]">
+                  <a href={mailto('Sesión a medida')} className="text-white/60 hover:text-[#C9A96E] transition-colors">
+                    Email →
+                  </a>
+                  {whatsapp('') && (
+                    <a
+                      href={whatsapp('Hola Sara, me interesa una sesión a medida.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/60 hover:text-[#C9A96E] transition-colors"
+                    >
+                      WhatsApp →
+                    </a>
+                  )}
+                </div>
               </li>
             )}
           </ul>
@@ -171,11 +196,21 @@ export default function Sesiones() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.25em]">
+            {whatsapp('') && (
+              <a
+                href={whatsapp('Hola Sara, me gustaría reservar una sesión de fotos.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3.5 border border-[#C9A96E] bg-[#C9A96E] text-black hover:bg-transparent hover:text-[#C9A96E] transition-colors"
+              >
+                Escríbeme por WhatsApp
+              </a>
+            )}
             <a
               href={mailto('Reserva de sesión de fotos')}
               className="px-6 py-3.5 border border-[#C9A96E] text-[#C9A96E] hover:bg-[#C9A96E] hover:text-black transition-colors"
             >
-              Reservar una sesión
+              Reservar por email
             </a>
             <a
               href={ARTISTA.instagram}
