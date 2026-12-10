@@ -63,8 +63,8 @@ export default function NewNavigation() {
         </div>
 
         {/* CTA */}
-        <a
-          href="mailto:sarahernandez.online@gmail.com"
+        <Link
+          href="/#cta"
           className={`text-xs font-medium px-4 py-2 border transition-all duration-200 hover:-translate-y-px ${
             isScrolled
               ? 'border-[#C4602A] text-[#C4602A] hover:bg-[#C4602A] hover:text-white'
@@ -72,7 +72,7 @@ export default function NewNavigation() {
           }`}
         >
           Hablemos
-        </a>
+        </Link>
       </div>
     </nav>
   );

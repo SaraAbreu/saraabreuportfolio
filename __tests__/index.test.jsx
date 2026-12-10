@@ -17,14 +17,11 @@ describe('Home', () => {
     expect(heading).toHaveTextContent(/Construyo lo que/i);
   });
 
-  test('el nav enlaza a la galería y el CTA abre el email', async () => {
+  test('el nav enlaza a la galería y Hablemos lleva al formulario', async () => {
     render(<Home />);
     const galeria = await screen.findAllByRole('link', { name: /^Galería$/i });
     expect(galeria[0]).toHaveAttribute('href', '/galeria');
-    expect(screen.getByRole('link', { name: /Hablemos/i })).toHaveAttribute(
-      'href',
-      expect.stringContaining('mailto:')
-    );
+    expect(screen.getByRole('link', { name: /Hablemos/i })).toHaveAttribute('href', '/#cta');
   });
 
   test('incluye Qubia Craft y la franja de fotografía', async () => {

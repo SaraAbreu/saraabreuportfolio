@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
+import { gmailUrl, whatsappUrl } from '../utils/contact';
 
 export default function Contacto() {
   return (
@@ -73,15 +74,33 @@ export default function Contacto() {
               </a>
             </div>
 
+            <div className="flex flex-wrap items-center gap-3 mt-4">
             <a
-              href="mailto:sarahernandez.online@gmail.com"
-              className="inline-flex items-center gap-2 px-7 py-3 bg-black text-white text-sm font-medium hover:bg-gray-900 transition-all duration-200 transform hover:-translate-y-0.5 w-fit mt-4"
+              href={whatsappUrl('Hola Sara, ')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-3 border border-black text-sm font-medium hover:bg-black hover:text-white transition-colors"
+            >
+              WhatsApp
+            </a>
+            <a
+              href={gmailUrl('Hablemos', 'Hola Sara,\n\n')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-3 border border-black text-sm font-medium hover:bg-black hover:text-white transition-colors"
+            >
+              Gmail
+            </a>
+            <Link
+              href="/#cta"
+              className="inline-flex items-center gap-2 px-7 py-3 bg-black text-white text-sm font-medium hover:bg-gray-900 transition-all duration-200 transform hover:-translate-y-0.5 w-fit"
             >
               Enviar mensaje
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </a>
+            </Link>
+            </div>
           </div>
         </div>
       </div>
