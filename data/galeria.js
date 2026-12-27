@@ -153,12 +153,12 @@ export const SALAS = [
 
 export const ARTISTA = {
   foto: {
-    src: '/images/galeria/la-artista/sara-bn.webp',
-    alt: 'Sara Abreu apoyada en el respaldo de una silla en la orilla del mar, sonriendo, blanco y negro',
-    width: 1493,
-    height: 2000,
+    src: '/images/galeria/la-artista/retrato.webp',
+    alt: 'Sara Abreu sentada, con la cabeza apoyada en los brazos cruzados y la mirada perdida a un lado, blanco y negro',
+    width: 864,
+    height: 1152,
     blurDataURL:
-      'data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoJAAwAA4BaJaQAAxPv/25OrvAA/tghtHfyQPAG+kzgLnzbGTfeyA0ZxGGy+o0W35a4u2cUksZ1PpzgzZHAAA=='
+      'data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoJAAwAA4BaJaQAD45O1JaGw7mAAP6U/aP0Mzn1+0LnzhMQmTF/sFDDrE6LJ7PJT7ICh7hM4PogBBo60HOFF/IZgAA='
   },
   // Foto de la puerta "La artista" en el hall
   portada: {
