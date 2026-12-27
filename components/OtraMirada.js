@@ -3,116 +3,137 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { SALAS } from '../data/galeria';
 
-// Franja oscura en la home: una pared de galería con tres obras colgadas
-// a la misma línea de horizonte, cada una con su cartela.
+// Franja oscura en la home: una obra protagonista a la izquierda y, a la derecha,
+// el texto de sala con dos obras más pequeñas. Ninguna foto se recorta.
 
 const buscar = (titulo) => {
   for (const sala of SALAS) {
     const foto = sala.fotos.find((f) => f.titulo === titulo);
-    if (foto) return { ...foto, sala: sala.titulo, numeroSala: sala.numero };
+    if (foto) return { ...foto, sala: sala.titulo, numeroSala: sala.numero, slug: sala.slug };
   }
   return null;
 };
 
-// Cambia los títulos para colgar otras obras (deben existir en data/galeria.js)
-const obras = ['Quieto entre la prisa', 'Mirador', 'Viento'].map(buscar).filter(Boolean);
+// Cambia los títulos para colgar otras obras (deben existir en data/galeria.js).
+// La protagonista funciona mejor en vertical; las secundarias admiten cualquier formato.
+const protagonista = buscar('Quieto entre la prisa');
+const secundarias = ['El punto', 'Viento'].map(buscar).filter(Boolean);
 
 const totalObras = SALAS.reduce((n, s) => n + s.fotos.length, 0);
+
+function Obra({ obra, numero, sizes, grande = false, className = '', style }) {
+  return (
+    <motion.figure
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ delay: (numero - 1) * 0.15, duration: 1 }}
+      className={className}
+      style={style}
+    >
+      <Link
+        href={`/galeria/${obra.slug}`}
+        className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A96E]"
+        aria-label={`${obra.titulo} — ver la sala ${obra.sala}`}
+      >
+        <span
+          className="relative block w-full overflow-hidden ring-1 ring-white/10"
+          style={{ aspectRatio: `${obra.width} / ${obra.height}` }}
+        >
+          <Image
+            src={obra.src}
+            alt={obra.alt}
+            fill
+            sizes={sizes}
+            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
+            placeholder={obra.blurDataURL ? 'blur' : 'empty'}
+            blurDataURL={obra.blurDataURL}
+          />
+        </span>
+        <span className="mt-4 flex items-baseline gap-3">
+          <span className="text-xs tabular-nums text-[#C9A96E]">{String(numero).padStart(2, '0')}</span>
+          <span>
+            <span
+              className={`block font-serif italic text-[#EDEAE3] group-hover:text-[#C9A96E] transition-colors ${grande ? 'text-xl leading-6' : 'text-base'}`}
+            >
+              {obra.titulo}
+            </span>
+            <span className="block mt-1 text-xs text-white/60">
+              Sala {obra.numeroSala} · {obra.sala}
+            </span>
+          </span>
+        </span>
+      </Link>
+    </motion.figure>
+  );
+}
 
 export default function OtraMirada() {
   return (
     <section id="fotografia" className="relative bg-[#0B0B0A] text-[#EDEAE3] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-20 sm:pb-24">
-        {/* Texto de sala */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 py-20 sm:py-28 grid gap-y-14 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] md:gap-x-10 lg:gap-x-16 md:gap-y-12">
+        {/* Texto de sala: primero en móvil, arriba a la derecha en escritorio */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="grid gap-8 lg:grid-cols-2 lg:items-end"
+          className="md:col-start-2 md:row-start-1"
         >
-          <div>
-            <p className="text-[11px] font-medium tracking-[0.25em] uppercase text-[#C9A96E]">
-              La otra mirada
-            </p>
-            <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light leading-tight !text-[#EDEAE3]">
-              También miro <br className="hidden sm:block" />
-              <em>a través de la cámara</em>.
-            </h2>
+          <p className="text-xs font-medium tracking-[0.25em] uppercase text-[#C9A96E]">La otra mirada</p>
+          <h2 className="mt-4 font-serif text-4xl sm:text-5xl xl:text-6xl font-light leading-tight !text-[#EDEAE3]">
+            También miro <br />
+            <em>a través de la cámara</em>.
+          </h2>
+          <p className="mt-6 max-w-md text-base text-white/70 leading-relaxed font-light">
+            Retrato y paisaje en Tenerife. La misma atención al detalle con la que construyo una interfaz,
+            aplicada a la luz y a las personas.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link
+              href="/galeria"
+              className="group inline-flex items-center gap-3 whitespace-nowrap text-sm font-medium text-[#C9A96E]"
+            >
+              <span className="border-b border-[#C9A96E]/40 group-hover:border-[#C9A96E] pb-1 transition-colors">
+                Entrar a la galería
+              </span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+            <Link
+              href="/galeria/sesiones"
+              className="whitespace-nowrap text-sm text-white/70 hover:text-[#C9A96E] border-b border-white/20 hover:border-[#C9A96E] pb-1 transition-colors"
+            >
+              Retrato por encargo
+            </Link>
           </div>
-          <div className="lg:justify-self-end lg:max-w-sm">
-            <p className="text-sm text-white/55 leading-relaxed font-light">
-              Retrato y paisaje en Tenerife. La misma atención al detalle con la que construyo una
-              interfaz, aplicada a la luz y a las personas.
-            </p>
-            <div className="mt-6 flex items-center gap-6">
-              <Link
-                href="/galeria"
-                className="group inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[#C9A96E]"
-              >
-                <span className="border-b border-[#C9A96E]/40 group-hover:border-[#C9A96E] pb-1 transition-colors">
-                  Entrar a la galería
-                </span>
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </Link>
-              <Link
-                href="/galeria/sesiones"
-                className="text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-[#C9A96E] transition-colors"
-              >
-                Retrato por encargo
-              </Link>
-            </div>
-            <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-white/30">
-              {SALAS.length} salas · {totalObras} obras
-            </p>
-          </div>
+          <p className="mt-6 text-xs text-white/60">
+            {SALAS.length} salas · {totalObras} obras
+          </p>
         </motion.div>
 
-        {/* Pared */}
-        <div className="mt-14 sm:mt-20 -mx-6 sm:mx-0 px-6 sm:px-0 flex items-end sm:justify-center gap-10 lg:gap-16 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {obras.map((obra, i) => {
-            const horizontal = obra.width > obra.height;
-            return (
-              <motion.figure
-                key={obra.src}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15 + i * 0.2, duration: 1.2 }}
-                className="group relative shrink-0 snap-center"
-              >
-                <Link
-                  href="/galeria"
-                  className={`relative block ${horizontal ? 'h-[200px] sm:h-[230px] lg:h-[260px]' : 'h-[260px] sm:h-[300px] lg:h-[340px]'} ring-1 ring-white/5`}
-                  style={{ aspectRatio: `${obra.width} / ${obra.height}` }}
-                  aria-label={`${obra.titulo} — ver en la galería`}
-                >
-                  <Image
-                    src={obra.src}
-                    alt={obra.alt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, 70vw"
-                    className="object-cover brightness-[0.85] group-hover:brightness-100 transition duration-700"
-                    placeholder={obra.blurDataURL ? 'blur' : 'empty'}
-                    blurDataURL={obra.blurDataURL}
-                  />
-                </Link>
+        {/* Protagonista */}
+        {protagonista && (
+          <Obra
+            obra={protagonista}
+            numero={1}
+            grande
+            sizes="(min-width: 1280px) 440px, (min-width: 768px) 36vw, 90vw"
+            className="md:col-start-1 md:row-start-1 md:row-span-2"
+          />
+        )}
 
-                {/* Cartela */}
-                <figcaption className="mt-5 flex items-baseline gap-3">
-                  <span className="text-[10px] tabular-nums text-[#C9A96E]/80">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span>
-                    <span className="block font-serif italic text-sm text-white/80">{obra.titulo}</span>
-                    <span className="block mt-1 text-[10px] uppercase tracking-[0.2em] text-white/30">
-                      Sala {obra.numeroSala} · {obra.sala}
-                    </span>
-                  </span>
-                </figcaption>
-              </motion.figure>
-            );
-          })}
+        {/* Secundarias: el ancho se reparte según la proporción de cada foto para que midan lo mismo de alto */}
+        <div className="flex flex-col sm:flex-row gap-10 sm:gap-6 lg:gap-8 md:col-start-2 md:row-start-2 md:self-end">
+          {secundarias.map((obra, i) => (
+            <Obra
+              key={obra.src}
+              obra={obra}
+              numero={i + 2}
+              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 90vw"
+              className="min-w-0 sm:basis-0 sm:grow-[var(--r)]"
+              style={{ '--r': obra.width / obra.height }}
+            />
+          ))}
         </div>
       </div>
     </section>

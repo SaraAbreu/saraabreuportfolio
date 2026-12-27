@@ -100,6 +100,15 @@ export const SALAS = [
       //     'data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoHAAwAAgA0JbACdAD5jUMzB+qAAP70B36YlH636+h6y6Nn/XLElNHpLYnUoXYuV77Z/5phP62pfzDPK+RQge9ayZgzgAAA'
       // },
       {
+        titulo: 'El punto',
+        src: '/images/galeria/paisajes/09.webp',
+        alt: 'Hombre de espaldas con gorra y abrigo negro mirando al mar entre laderas de roca rojiza, en la presa del río',
+        width: 2000,
+        height: 1333,
+        blurDataURL:
+          'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoMAAgAA4BaJZQCdAEYG5ePBfAA/qtEs3qMExnPQrgAV5oSUYfPI59OP212rj5sKqTAAA=='
+      },
+      {
         titulo: 'Entre ramas',
         src: '/images/galeria/paisajes/05.webp',
         alt: 'Puesta de sol sobre el mar entre la vegetación',
