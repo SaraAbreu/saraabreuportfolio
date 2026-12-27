@@ -145,11 +145,31 @@ export const SALAS = [
           'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoHAAwAA4BaJbACdAD0K+SDAAD811nYv12gDb2xCg/DwTJkXYJXD7Hu7TCFi/JVud+Y9cYAAAA='
       }
     ]
+  },
+  {
+    slug: 'tegueste',
+    numero: 'III',
+    titulo: 'Tegueste',
+    portada: '/images/galeria/finca/03.webp',
+    intro: 'Una sesión en una finca, entre árboles cargados de fruta.',
+    categorias: [
+      { id: 'finca', titulo: 'La finca', lugar: 'Tegueste, Tenerife', anio: '', creditos: '', label: 'La finca', texto: 'La fruta en el árbol, las manos que la recogen y la luz baja entre las hojas.' }
+    ],
+    fotos: [
+      { categoria: 'finca', titulo: 'El valle', src: '/images/galeria/finca/01.webp', alt: 'Valle de Tegueste a contraluz, con casas y montañas tras los árboles de la finca', width: 2000, height: 1333, blurDataURL: 'data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoMAAgAA4BaJYgCdAEO7Wj0wAD+7Ss4F4ighuJUlC0ovuP5zbm79FVPXmhfH/INi2D9vY9+5gAAAA==' },
+      { categoria: 'finca', titulo: 'Alcanzar', src: '/images/galeria/finca/02.webp', alt: 'Manos con una caja blanca recogiendo fruta roja de un árbol, luz cálida', width: 1333, height: 2000, blurDataURL: 'data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoIAAwAA4BaJYgCdAEDe0LWCyoAAP7vjUmzRzvv5MGF+ZvvljUzgDLxn3KKNy7yjtu+xsEe+HKwqJAA' },
+      { categoria: 'finca', titulo: 'La cosecha', src: '/images/galeria/finca/03.webp', alt: 'Hombre de espaldas, sin camiseta, con una caja de cítricos junto a los árboles a contraluz', width: 2000, height: 1334, blurDataURL: 'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoMAAgAA4BaJYwCw7DhT01o/4AA/q0VNw33am6CdC10yBUyZueiq5ssgM1ZZF5OnAAAAA==' },
+      { categoria: 'finca', titulo: 'En racimo', src: '/images/galeria/finca/04.webp', alt: 'Racimo de frutos rosados sobre la rama, entre hojas verdes', width: 2000, height: 1333, blurDataURL: 'data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoMAAgAA4BaJQBOgCK4NzpBAAD+9J1UHkl2gr4Ymy7SzGCaqLYg2riphVfGPMfQuEgJc1JRorVEWbKZCNlmlSZKAAA=' },
+      { categoria: 'finca', titulo: 'Madura', src: '/images/galeria/finca/05.webp', alt: 'Naranja al sol en el árbol, rodeada de hojas', width: 2000, height: 1333, blurDataURL: 'data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAAgAA4BaJZgCw7DZoCgvAAD+7vKnpOqFmY7R83g87WLAGUUdTKQMFHN8LMkFnwe6IgTWXn7eF2MeWrnbAAAA' },
+      { categoria: 'finca', titulo: 'Visita', src: '/images/galeria/finca/06.webp', alt: 'Abeja posada en una rama de romero en flor', width: 2000, height: 1333, blurDataURL: 'data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoMAAgAA4BaJQBdgBuepRoAAP7qNQiKIKxjdezXBeW7sxFB+KhmjcGRFy5fb3l24AA=' },
+      { categoria: 'finca', titulo: 'Abierta', src: '/images/galeria/finca/07.webp', alt: 'Margarita lila abierta sobre un fondo de hojas verdes', width: 2000, height: 1333, blurDataURL: 'data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAAgAA4BaJYgC7ADcx1YAAP71kCKP3r/aNdSOPDNuNJz8DULbsiCVdBjJZdc4ZoOfjpAk4UoeAAAA' },
+      { categoria: 'finca', titulo: 'Entre flores', src: '/images/galeria/finca/08.webp', alt: 'Silueta desenfocada de un hombre a contraluz detrás de una flor naranja', width: 2000, height: 1333, blurDataURL: 'data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAAgAA4BaJQBOgB+E813EcgAA/b1Pb5kJU1I86F+UVW12nVpTqG+BZSfyvSf30E80qdX2a+JKlQAA' },
+    ]
   }
 ];
 
-// Sala III — Reflexión: aún sin contenido. Cuando la tengas, añádela a SALAS
-// con su numero 'III' y aparecerá sola en el recorrido y en el menú.
+// Próxima sala — Reflexión: aún sin contenido. Cuando la tengas, añádela a SALAS
+// con su numero 'IV' y aparecerá sola en el recorrido y en el menú.
 
 export const ARTISTA = {
   foto: {
@@ -368,11 +388,13 @@ export const ENTRADA = {
   abanico: [
     { titulo: 'Al acecho' },
     { titulo: 'Orilla' },
+    { titulo: 'En racimo', encuadre: '42% 50%' },
     { titulo: 'Guardia' },
     { titulo: 'Raíz', encuadre: '50% 30%' },
     { titulo: 'Respirar la luz' },
     { titulo: 'Lo que queda' },
     { titulo: 'Quieto entre la prisa', encuadre: '50% 35%' },
+    { titulo: 'La cosecha', encuadre: '68% 50%' },
     { titulo: 'El punto', encuadre: '22% 50%' },
     { titulo: 'Viento', encuadre: '50% 70%' }
   ]

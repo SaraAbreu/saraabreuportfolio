@@ -29,7 +29,7 @@ const series = SALAS.flatMap((sala) =>
     ? sala.categorias.map((c) => {
         const fotos = sala.fotos.filter((f) => f.categoria === c.id);
         return {
-          href: `/galeria/${sala.slug}#${c.id}`,
+          href: `/galeria/${sala.slug}${sala.categorias.length > 1 ? `#${c.id}` : ''}`,
           titulo: c.titulo,
           texto: c.texto.split(/(?<=\.)\s/)[0], // primera frase; el texto entero está en la sala
           cuantas: fotos.length,
