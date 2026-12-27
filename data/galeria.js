@@ -354,4 +354,28 @@ export const SESIONES = {
   whatsapp: '34664771752'
 };
 
+// Entrada de la galería (/galeria).
+export const ENTRADA = {
+  // Tu retrato, a la izquierda del logo.
+  retrato: {
+    src: '/images/galeria/la-artista/retrato-camara.webp',
+    alt: 'Sara Abreu con una cámara en las manos y una sudadera negra con su logo, vista desde abajo frente a un edificio',
+    width: 1449,
+    height: 2576
+  },
+  // Fotos del abanico, por título (deben existir arriba) y en este orden.
+  // encuadre (opcional): qué parte se ve en la carta; al abrirla se ve la foto entera.
+  abanico: [
+    { titulo: 'Al acecho' },
+    { titulo: 'Orilla' },
+    { titulo: 'Guardia' },
+    { titulo: 'Raíz', encuadre: '50% 30%' },
+    { titulo: 'Respirar la luz' },
+    { titulo: 'Lo que queda' },
+    { titulo: 'Quieto entre la prisa', encuadre: '50% 35%' },
+    { titulo: 'El punto', encuadre: '22% 50%' },
+    { titulo: 'Viento', encuadre: '50% 70%' }
+  ]
+};
+
 export const getSala = (slug) => SALAS.find((s) => s.slug === slug);

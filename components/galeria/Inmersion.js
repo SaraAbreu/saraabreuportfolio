@@ -191,7 +191,7 @@ export default function Inmersion({ obras, inicio, origen, getRect, onIndex, onC
           onClick={cerrar}
           className="text-[11px] uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors py-2"
         >
-          ← Volver a la sala
+          ← Volver
         </button>
       </div>
       {[

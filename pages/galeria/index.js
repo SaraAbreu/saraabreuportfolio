@@ -1,210 +1,138 @@
-import { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
-import GaleriaLayout, { GOLD } from '../../components/galeria/GaleriaLayout';
-import Pared, { FONDO_PARED, Foco, Lampara, Marco, Placa } from '../../components/galeria/Pared';
+import GaleriaLayout from '../../components/galeria/GaleriaLayout';
+import Abanico from '../../components/galeria/Abanico';
+import Series from '../../components/galeria/Series';
 import Taquilla from '../../components/galeria/Taquilla';
-import { SALAS, ARTISTA, FRASE } from '../../data/galeria';
+import { SALAS, ARTISTA, ENTRADA, FRASE } from '../../data/galeria';
 
-const fade = {
-  hidden: { opacity: 0, y: 12 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: 0.3 + i * 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }
+const EASE = [0.16, 1, 0.3, 1];
+
+// Nombre de la serie (o de la sala, si no tiene series) a la que pertenece una foto.
+const serieDe = (sala, foto) =>
+  sala.categorias?.find((c) => c.id === foto.categoria)?.titulo || sala.titulo;
+
+const obras = ENTRADA.abanico
+  .map(({ titulo, encuadre }) => {
+    for (const sala of SALAS) {
+      const foto = sala.fotos.find((f) => f.titulo === titulo);
+      if (foto) return { foto, encuadre, serie: serieDe(sala, foto) };
+    }
+    return null;
   })
-};
+  .filter(Boolean)
+  .map((o, indice) => ({ ...o, indice }));
 
-const EASE = [0.65, 0, 0.2, 1];
+const series = SALAS.flatMap((sala) =>
+  sala.categorias?.length
+    ? sala.categorias.map((c) => {
+        const fotos = sala.fotos.filter((f) => f.categoria === c.id);
+        return {
+          href: `/galeria/${sala.slug}#${c.id}`,
+          titulo: c.titulo,
+          texto: c.texto.split(/(?<=\.)\s/)[0], // primera frase; el texto entero está en la sala
+          cuantas: fotos.length,
+          foto: fotos[0]
+        };
+      })
+    : [
+        {
+          href: `/galeria/${sala.slug}`,
+          titulo: sala.titulo,
+          texto: sala.intro,
+          cuantas: sala.fotos.length,
+          foto: sala.fotos.find((f) => f.src === sala.portada) || sala.fotos[0]
+        }
+      ]
+).filter((s) => s.cuantas > 0);
 
-const puertas = [
-  ...SALAS.map((s) => ({
-    href: `/galeria/${s.slug}`,
-    etiqueta: `Sala ${s.numero}`,
-    titulo: s.titulo,
-    detalle: `${s.fotos.length} obras`,
-    portada: s.fotos.find((f) => f.src === s.portada) || s.fotos[0]
-  })),
-  {
-    href: '/galeria/la-artista',
-    etiqueta: 'Sala final',
-    titulo: 'La artista',
-    detalle: 'Sara Abreu',
-    portada: ARTISTA.portada || ARTISTA.foto
-  }
-];
+const { retrato } = ENTRADA;
 
-export default function GaleriaHall() {
-  const router = useRouter();
-  const cajas = useRef([]);
-  const [entrando, setEntrando] = useState(null); // { puerta, rect }
-
-  // Cruzar la puerta: la portada crece hasta envolverte y entras en la sala.
-  const entrar = (e, i) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    const el = cajas.current[i];
-    if (!el) return;
-    e.preventDefault();
-    setEntrando({ puerta: puertas[i], rect: el.getBoundingClientRect() });
-  };
-
+export default function GaleriaEntrada() {
   return (
     <GaleriaLayout>
-      {/* Vestíbulo */}
-      <section
-        className="relative -mt-24 min-h-[70vh] flex flex-col items-center justify-center px-6 pt-32 pb-[14vh] text-center overflow-hidden"
-        style={{ background: FONDO_PARED }}
-      >
-        <Pared alturaSuelo="13vh" />
-        <div className="absolute inset-x-[25%] top-0 h-[70vh]">
-          <Foco intensidad={0.2} />
-        </div>
-
-
-        <motion.div variants={fade} initial="hidden" animate="visible" className="relative">
+      {/* Sara a un lado, su logo al otro */}
+      <section className="relative -mt-24 lg:min-h-screen lg:grid lg:grid-cols-2 overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.6, ease: EASE }}
+          className="relative mt-[68px] h-[72vh] lg:h-auto [mask-image:linear-gradient(to_bottom,black_62%,transparent)] lg:[mask-image:linear-gradient(to_right,black_72%,transparent),linear-gradient(to_bottom,black_82%,transparent)] lg:[mask-composite:intersect]"
+        >
           <Image
-            src="/images/galeria/logo-estudio.webp"
-            alt="Sara Abreu · Estudio de fotografía"
-            width={553}
-            height={484}
+            src={retrato.src}
+            alt={retrato.alt}
+            fill
             priority
-            className="w-[150px] sm:w-[200px] h-auto"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="object-cover object-[50%_62%]"
           />
         </motion.div>
-        <motion.h1
-          variants={fade}
-          custom={1}
-          initial="hidden"
-          animate="visible"
-          className="relative mt-10 font-serif italic text-3xl sm:text-5xl leading-tight max-w-3xl !text-[#EDEAE3]"
-        >
-          {FRASE}
-        </motion.h1>
 
-
+        <div className="relative z-10 -mt-24 lg:mt-0 flex flex-col items-center justify-center text-center px-6 sm:px-10 pb-20 lg:pt-28 lg:pb-16">
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 hidden lg:block bg-[radial-gradient(circle_at_50%_38%,rgba(201,169,110,0.16),transparent_60%)]"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.4, ease: EASE }}
+          >
+            <Image
+              src="/images/galeria/logo-estudio.webp"
+              alt="Sara Abreu · Estudio de fotografía"
+              width={553}
+              height={484}
+              priority
+              className="w-[220px] sm:w-[260px] xl:w-[320px] h-auto mx-auto"
+            />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.6, ease: EASE }}
+          >
+            <h1 className="mt-10 max-w-lg mx-auto font-serif italic text-3xl sm:text-4xl xl:text-5xl leading-tight !text-[#EDEAE3]">
+              {FRASE}
+            </h1>
+            <p className="mt-5 text-base text-white/70">Retrato y paisaje en Tenerife</p>
+            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+              <a
+                href="#obras"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C9A96E] px-7 py-3 text-sm font-medium text-[#14110F] hover:bg-[#DBBD84] transition-colors"
+              >
+                Ver las fotos <span aria-hidden>↓</span>
+              </a>
+              <Link
+                href="/galeria/la-artista"
+                className="text-sm text-white/75 border-b border-white/25 pb-1 hover:text-[#C9A96E] hover:border-[#C9A96E] transition-colors"
+              >
+                Conóceme
+              </Link>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* Las puertas: cada sala cuelga como un cuadro */}
-      <section
-        id="salas"
-        className="relative flex flex-col justify-center pt-16 pb-[20vh] overflow-hidden"
-        style={{ background: FONDO_PARED }}
-      >
-        <Pared alturaSuelo="16vh" />
-
-        <p className="relative text-center text-[10px] uppercase tracking-[0.45em] text-white/35">
-          Elige una sala
-        </p>
-
-        <div className="relative mt-[14vh] max-w-6xl w-full mx-auto px-6 grid gap-x-16 gap-y-[18vh] md:grid-cols-3 justify-items-center">
-          {puertas.map((p, i) => (
-            <motion.div
-              key={p.href}
-              className="relative flex flex-col items-center"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ delay: i * 0.12, duration: 0.8 }}
-            >
-              <div className="absolute inset-x-0 -top-[14vh] bottom-0">
-                <Foco intensidad={0.2} />
-              </div>
-              <Lampara className="absolute left-1/2 -translate-x-1/2 -top-[10vh]" />
-
-              <Link
-                href={p.href}
-                onClick={(e) => entrar(e, i)}
-                className="group relative block focus:outline-none"
-                aria-label={`${p.etiqueta}: ${p.titulo}`}
-              >
-                <Marco className="transition-transform duration-700 ease-out group-hover:-translate-y-1 group-focus-visible:ring-1 group-focus-visible:ring-[#C9A96E]">
-                  <div
-                    ref={(el) => (cajas.current[i] = el)}
-                    className="relative aspect-[3/4] w-[min(60vw,250px)] md:w-[min(18vw,240px)] overflow-hidden bg-black/80"
-                    style={{ visibility: entrando?.puerta.href === p.href ? 'hidden' : 'visible' }}
-                  >
-                    <Image
-                      src={p.portada.src}
-                      alt={p.portada.alt}
-                      fill
-                      sizes="(min-width: 768px) 25vw, 70vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                      placeholder={p.portada.blurDataURL ? 'blur' : 'empty'}
-                      blurDataURL={p.portada.blurDataURL}
-                    />
-                  </div>
-                </Marco>
-
-                {/* Placa de latón */}
-                <Placa className="mt-7 mx-auto w-max min-w-[176px]">
-                  <span className="block text-[9px] uppercase tracking-[0.35em] opacity-70">
-                    {p.etiqueta}
-                  </span>
-                  <span className="block mt-1 font-serif italic text-xl leading-tight">
-                    {p.titulo}
-                  </span>
-                  <span className="block mt-1 font-mono text-[9px] tracking-[0.15em] opacity-70">
-                    {p.detalle}
-                  </span>
-                </Placa>
-                <span className="mt-4 block text-center text-[10px] uppercase tracking-[0.35em] text-[#C9A96E] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500">
-                  Entrar →
-                </span>
-              </Link>
-            </motion.div>
-          ))}
+      {/* Abanico */}
+      <section id="obras" className="relative overflow-hidden scroll-mt-16 pt-12 sm:pt-14 pb-24">
+        <div className="px-6 text-center">
+          <h2 className="font-serif text-4xl sm:text-5xl !text-[#EDEAE3]">Mi mirada</h2>
+          <p className="mt-4 text-base text-white/65">Arrastra para pasar las fotos. Pulsa la del centro para verla entera.</p>
         </div>
+        <div className="mt-6 sm:mt-8">
+          <Abanico obras={obras} />
+        </div>
+      </section>
+
+      {/* Series */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-10 pt-8 pb-28">
+        <Series series={series} />
       </section>
 
       <Taquilla instagram={ARTISTA.instagram} />
-
-      {/* Transición al cruzar la puerta */}
-      {entrando && (
-        <div className="fixed inset-0 z-[80] pointer-events-none">
-          <motion.div
-            className="absolute inset-0 bg-[#050404]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          />
-          <motion.div
-            className="absolute overflow-hidden"
-            initial={{
-              left: entrando.rect.left,
-              top: entrando.rect.top,
-              width: entrando.rect.width,
-              height: entrando.rect.height
-            }}
-            animate={{ left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }}
-            transition={{ duration: 0.9, ease: EASE }}
-            onAnimationComplete={() => router.push(entrando.puerta.href)}
-          >
-            <Image
-              src={entrando.puerta.portada.src}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 25vw, 70vw"
-              className="object-cover"
-            />
-            <motion.div
-              className="absolute inset-0 bg-[#0B0B0A]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.55, duration: 0.45 }}
-            />
-          </motion.div>
-          <motion.p
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-serif italic text-5xl sm:text-7xl text-[#EDEAE3]"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            {entrando.puerta.titulo}
-          </motion.p>
-        </div>
-      )}
     </GaleriaLayout>
   );
 }

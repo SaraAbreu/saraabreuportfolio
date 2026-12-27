@@ -58,6 +58,18 @@ export default function Pasillo({ sala, alas, siguiente, onOpen, obraRefs, ocult
     window.scrollTo({ top: top + destino, behavior: 'smooth' });
   };
 
+  // Enlace directo a una serie (/galeria/retratos#bosque): al entrar, camina hasta ella.
+  const yaFue = useRef(false);
+  useEffect(() => {
+    if (yaFue.current || !recorrido) return;
+    yaFue.current = true;
+    const i = alas.findIndex((a) => `#${a.id}` === window.location.hash);
+    if (i < 0) return;
+    const espera = setTimeout(() => irAla(i), 500);
+    return () => clearTimeout(espera);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recorrido]);
+
   return (
     <section
       ref={seccion}
