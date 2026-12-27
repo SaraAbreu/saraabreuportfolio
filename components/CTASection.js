@@ -89,7 +89,7 @@ export default function CTASection() {
   const enviado = estado === 'sent';
 
   return (
-    <section id="cta" className="border-t border-[#DDD8CE] py-20 sm:py-28 px-6 sm:px-10">
+    <section id="cta" className="overflow-x-clip border-t border-[#DDD8CE] py-20 sm:py-28 px-6 sm:px-10">
       <motion.div
         initial="hidden"
         whileInView="visible"
