@@ -34,7 +34,7 @@ export default function Contacto() {
             </div>
             <div className="mt-16 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>
-              <span className="text-xs text-gray-500">Disponible para proyectos freelance · Remoto</span>
+              <span className="text-xs text-gray-500">Disponible para proyectos · Remoto</span>
             </div>
           </div>
 

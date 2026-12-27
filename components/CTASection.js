@@ -283,7 +283,7 @@ export default function CTASection() {
 
                 {estado === 'fallback' && (
                   <div role="alert" className="mx-5 sm:mx-6 mb-4 p-4 bg-[#F8F6F1] border border-[#DDD8CE] text-xs text-[#4A4843]">
-                    <p>No he podido enviarlo desde aquí, pero tu mensaje no se pierde. Envíamelo por:</p>
+                    <p className="text-[#4A4843]">No he podido enviarlo desde aquí, pero tu mensaje no se pierde. Envíamelo por:</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <a
                         href={whatsappUrl(textoCompleto)}
