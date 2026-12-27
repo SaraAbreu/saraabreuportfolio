@@ -376,6 +376,8 @@ export const SESIONES = {
 
 // Entrada de la galería (/galeria).
 export const ENTRADA = {
+  // Sala que abre la lista de «Las series» (su slug): pon aquí la sesión más reciente.
+  primera: 'tegueste',
   // Tu retrato, a la izquierda del logo.
   retrato: {
     src: '/images/galeria/la-artista/retrato-camara.webp',

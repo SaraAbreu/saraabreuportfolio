@@ -24,7 +24,11 @@ const obras = ENTRADA.abanico
   .filter(Boolean)
   .map((o, indice) => ({ ...o, indice }));
 
-const series = SALAS.flatMap((sala) =>
+const salasOrdenadas = [...SALAS].sort(
+  (a, b) => (b.slug === ENTRADA.primera) - (a.slug === ENTRADA.primera)
+);
+
+const series = salasOrdenadas.flatMap((sala) =>
   sala.categorias?.length
     ? sala.categorias.map((c) => {
         const fotos = sala.fotos.filter((f) => f.categoria === c.id);

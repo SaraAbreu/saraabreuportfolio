@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -10,13 +11,33 @@ import { SALAS } from '../../data/galeria';
 export const GOLD = '#C9A96E';
 
 export default function GaleriaLayout({ title, description, children }) {
-  const { asPath } = useRouter();
+  const ruta = useRouter().asPath.split(/[?#]/)[0];
+  const [menu, setMenu] = useState(false);
+  const boton = useRef(null);
+
+  // Al cambiar de página, el menú del móvil se cierra.
+  useEffect(() => setMenu(false), [ruta]);
+
+  useEffect(() => {
+    if (!menu) return undefined;
+    const alTeclear = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenu(false);
+      boton.current?.focus();
+    };
+    document.documentElement.style.overflow = 'hidden';
+    window.addEventListener('keydown', alTeclear);
+    return () => {
+      document.documentElement.style.overflow = '';
+      window.removeEventListener('keydown', alTeclear);
+    };
+  }, [menu]);
   const fullTitle = title
     ? `${title} — Sara Abreu · Estudio de Fotografía`
     : 'Sara Abreu · Estudio de Fotografía';
 
   const links = [
-    ...SALAS.map((s) => ({ href: `/galeria/${s.slug}`, label: `Sala ${s.numero}` })),
+    ...SALAS.map((s) => ({ href: `/galeria/${s.slug}`, label: s.titulo })),
     { href: '/galeria/la-artista', label: 'La artista' }
   ];
   const sesiones = { href: '/galeria/sesiones', label: 'Sesiones' };
@@ -58,8 +79,8 @@ export default function GaleriaLayout({ title, description, children }) {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`hidden md:inline transition-colors hover:text-white ${
-                  asPath === l.href ? 'text-[#C9A96E]' : 'text-white/55'
+                className={`hidden lg:inline transition-colors hover:text-white ${
+                  ruta === l.href ? 'text-[#C9A96E]' : 'text-white/55'
                 }`}
               >
                 {l.label}
@@ -68,20 +89,59 @@ export default function GaleriaLayout({ title, description, children }) {
             <Link
               href={sesiones.href}
               className={`transition-colors hover:text-white ${
-                asPath === sesiones.href ? 'text-[#C9A96E]' : 'text-[#C9A96E]/80'
+                ruta === sesiones.href ? 'text-[#C9A96E]' : 'text-[#C9A96E]/80'
               }`}
             >
               {sesiones.label}
             </Link>
             <Link
               href="/"
-              className="text-white/55 hover:text-white transition-colors normal-case tracking-normal text-xs"
+              className="hidden lg:inline text-white/55 hover:text-white transition-colors normal-case tracking-normal text-xs"
             >
               ← Estudio web
             </Link>
+            <button
+              ref={boton}
+              type="button"
+              onClick={() => setMenu((m) => !m)}
+              aria-expanded={menu}
+              aria-controls="menu-galeria"
+              className="lg:hidden -my-3 -mr-2 px-2 h-11 text-sm normal-case tracking-normal text-[#EDEAE3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E]"
+            >
+              {menu ? 'Cerrar' : 'Menú'}
+            </button>
           </div>
         </div>
       </nav>
+
+      {/* Menú del móvil */}
+      {menu && (
+        <motion.div
+          id="menu-galeria"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.25 }}
+          className="lg:hidden fixed inset-0 z-40 overflow-y-auto bg-[#0B0B0A] px-6 sm:px-10 pt-28 pb-10 flex flex-col justify-between gap-10"
+        >
+          <ul>
+            {[...links, sesiones].map((l) => (
+              <li key={l.href} className="border-b border-white/10">
+                <Link
+                  href={l.href}
+                  onClick={() => setMenu(false)}
+                  aria-current={ruta === l.href ? 'page' : undefined}
+                  className={`block py-4 font-serif text-4xl ${ruta === l.href ? 'text-[#C9A96E]' : 'text-[#EDEAE3]'}`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/" className="self-start py-2 text-base text-white/70">
+            ← Estudio web
+          </Link>
+        </motion.div>
+      )}
 
       <main id="content" className="pt-24">
         {children}
